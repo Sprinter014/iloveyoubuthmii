@@ -1,0 +1,1255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Surprise ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gold: #e8c878;
+    --red: #a51f35;
+    --dark: #071b16;
+    --green: #123c2c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dark);
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* SNOW */
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 100;
+    animation: snowfall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* GENERAL */
+
+section {
+    padding: 75px 20px;
+}
+
+.section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #ddd;
+    font-size: 0.95rem;
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+/* COUNTDOWN SCREEN */
+
+#countdown-screen {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #194b37, transparent 55%),
+        linear-gradient(135deg, #061711, #102b20, #061711);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.top-decoration {
+    color: var(--gold);
+    letter-spacing: 8px;
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+.countdown-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    color: var(--gold);
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.countdown-description {
+    max-width: 600px;
+    color: #e6e6e6;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.time-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(232,200,120,0.5);
+    border-radius: 14px;
+    width: 105px;
+    padding: 20px 10px;
+    backdrop-filter: blur(10px);
+}
+
+.time-box span {
+    display: block;
+    font-size: 2.2rem;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.time-box small {
+    color: #ddd;
+    letter-spacing: 2px;
+    font-size: 0.65rem;
+}
+
+.lock-message {
+    color: #f2dca5;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+}
+
+.gift-section {
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 35px;
+}
+
+.gift-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.7rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.gift-description {
+    color: #ddd;
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+}
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.gift-box {
+    background: linear-gradient(145deg, #b72c42, #78182a);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 13px;
+    padding: 20px 8px;
+    min-height: 125px;
+    color: white;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.gift-box:hover {
+    transform: translateY(-7px);
+    background: linear-gradient(145deg, #d13d55, #901d34);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.gift-box .gift-icon {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+}
+
+.gift-box span:last-child {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* GIFT MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 500;
+    overflow-y: auto;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: #102b20;
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    animation: pop 0.3s ease;
+    margin: auto;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 2rem;
+}
+
+.modal-content h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.7rem;
+    color: var(--gold);
+    margin: 15px 0;
+}
+
+.modal-content img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.2);
+}
+
+.modal-message {
+    color: #eee;
+    line-height: 1.8;
+    margin: 20px 0 10px;
+}
+
+/* CHRISTMAS SURPRISE */
+
+#christmas-surprise {
+    background:
+        radial-gradient(circle at top, #1a4c36, transparent 50%),
+        #071b16;
+    min-height: 100vh;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero .small-heading {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(4rem, 12vw, 8rem);
+    color: var(--gold);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.hero p {
+    max-width: 650px;
+    line-height: 2;
+    color: #eee;
+    margin-top: 20px;
+}
+
+.gold-button {
+    border: none;
+    border-radius: 30px;
+    background: var(--gold);
+    color: #14251b;
+    padding: 14px 30px;
+    font-weight: 700;
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+.gold-button:hover {
+    transform: scale(1.06);
+    background: #f5dda2;
+}
+
+/* TREE */
+
+.tree-section {
+    text-align: center;
+    background: rgba(255,255,255,0.025);
+}
+
+.tree {
+    position: relative;
+    width: 220px;
+    height: 300px;
+    margin: 30px auto;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.tree:hover {
+    transform: scale(1.04);
+}
+
+.tree-top {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 2.5rem;
+    z-index: 2;
+}
+
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #167044;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+}
+
+.layer-one {
+    top: 40px;
+    border-left-width: 65px;
+    border-right-width: 65px;
+    border-bottom-width: 95px;
+}
+
+.layer-two {
+    top: 95px;
+    border-left-width: 85px;
+    border-right-width: 85px;
+    border-bottom-width: 115px;
+}
+
+.layer-three {
+    top: 155px;
+    border-left-width: 105px;
+    border-right-width: 105px;
+    border-bottom-width: 130px;
+}
+
+.tree-trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 45px;
+    background: #80512d;
+}
+
+.ornament {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    z-index: 3;
+    animation: twinkle 1.5s infinite alternate;
+}
+
+@keyframes twinkle {
+    to {
+        opacity: 0.4;
+        transform: scale(0.7);
+    }
+}
+
+.tree-instruction {
+    color: #ddd;
+    font-size: 0.85rem;
+}
+
+/* LETTER */
+
+.letter-section {
+    text-align: center;
+}
+
+.letter {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px;
+    background: #f8edcf;
+    color: #3b3021;
+    border-radius: 5px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    line-height: 2;
+    text-align: left;
+    transform: rotate(-1deg);
+}
+
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #9c2637;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    margin-bottom: 15px;
+}
+
+.letter-signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    text-align: right;
+    color: #9c2637;
+    margin-top: 20px;
+}
+
+/* PHOTO GALLERY */
+
+.gallery-section {
+    background: rgba(255,255,255,0.025);
+}
+
+.photo-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.photo-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(232,200,120,0.3);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+    transform: translateY(-7px);
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.photo-card p {
+    padding: 13px;
+    text-align: center;
+    color: var(--gold);
+    font-size: 0.8rem;
+}
+
+/* FINAL SURPRISE */
+
+.final-section {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.final-section h2 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: normal;
+}
+
+.final-section p {
+    max-width: 650px;
+    margin: 20px auto;
+    line-height: 2;
+    color: #eee;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #aaa;
+    font-size: 0.75rem;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .gift-grid, .photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 500px) {
+    .gift-grid, .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .time-box {
+        width: 75px;
+        padding: 15px 5px;
+    }
+
+    .time-box span {
+        font-size: 1.6rem;
+    }
+
+    .letter {
+        padding: 25px;
+    }
+
+    .photo-card img {
+        height: 160px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COUNTDOWN SCREEN -->
+
+<div id="countdown-screen">
+
+    <div class="top-decoration">✦ ✧ ✦ ✧ ✦</div>
+
+    <h1 class="countdown-heading">Christmas is Coming</h1>
+
+    <p class="countdown-description">
+        A little something is waiting for you.
+        But the biggest surprise has to wait until Christmas.
+        Until then, I have prepared a few little gifts for you. ❤️
+    </p>
+
+    <div class="countdown-container">
+        <div class="time-box">
+            <span id="days">00</span>
+            <small>DAYS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+        </div>
+    </div>
+
+    <p class="lock-message" id="lock-message">
+        🔒 Your main Christmas surprise is locked until 25 December.
+    </p>
+
+    <!-- PRE-CHRISTMAS GIFTS -->
+
+    <div class="gift-section">
+
+        <h2 class="gift-heading">A Little Gift Before Christmas</h2>
+
+        <p class="gift-description">
+            Ten little boxes, each with a photo and a message.
+            Open them whenever you like. 🎁
+        </p>
+
+        <div class="gift-grid" id="gift-grid"></div>
+
+    </div>
+
+</div>
+
+
+<!-- GIFT MODAL -->
+
+<div class="modal" id="gift-modal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeGift()">&times;</button>
+
+        <h2 id="gift-title">A Little Gift ❤️</h2>
+
+        <img id="gift-image" src="" alt="Your gift">
+
+        <p class="modal-message" id="gift-message"></p>
+
+        <button class="gold-button" onclick="closeGift()">
+            Close Gift
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- CHRISTMAS SURPRISE: LOCKED UNTIL CHRISTMAS -->
+
+<div id="christmas-surprise" class="hidden">
+
+    <section class="hero">
+
+        <p class="small-heading">25 • 12 • 2026</p>
+
+        <h1>Merry Christmas</h1>
+
+        <h2 style="color: white; font-weight: 400; font-size: 1.4rem;">
+            Buthmi ❤️
+        </h2>
+
+        <p>
+            The wait is finally over.
+            This little surprise was made with lots of love,
+            and every part of it is for you.
+        </p>
+
+        <button class="gold-button"
+                onclick="document.getElementById('tree-section').scrollIntoView({behavior:'smooth'})">
+            Explore Your Surprise ↓
+        </button>
+
+    </section>
+
+
+    <!-- CHRISTMAS TREE -->
+
+    <section class="tree-section" id="tree-section">
+
+        <h2 class="section-title">A Little Christmas Magic</h2>
+
+        <p class="section-subtitle">
+            Every Christmas tree needs a little magic.
+            Tap the tree to light it up! ✨
+        </p>
+
+        <div class="tree" id="christmas-tree" onclick="lightTree()">
+
+            <div class="tree-top">★</div>
+
+            <div class="tree-layer layer-one"></div>
+            <div class="tree-layer layer-two"></div>
+            <div class="tree-layer layer-three"></div>
+
+            <div class="tree-trunk"></div>
+
+            <div class="ornament" style="top:100px; left:90px;"></div>
+            <div class="ornament" style="top:145px; left:65px;"></div>
+            <div class="ornament" style="top:165px; left:135px;"></div>
+            <div class="ornament" style="top:200px; left:90px;"></div>
+            <div class="ornament" style="top:225px; left:145px;"></div>
+            <div class="ornament" style="top:245px; left:55px;"></div>
+
+        </div>
+
+        <p class="tree-instruction" id="tree-instruction">
+            Tap the Christmas tree to reveal its magic.
+        </p>
+
+    </section>
+
+
+    <!-- CHRISTMAS LETTER -->
+
+    <section class="letter-section">
+
+        <h2 class="section-title">A Letter For You</h2>
+
+        <p class="section-subtitle">
+            Something I wanted to tell you this Christmas.
+        </p>
+
+        <div class="letter">
+
+            <h2>Dear Buthmi,</h2>
+
+            <p>
+                Merry Christmas! ❤️
+            </p>
+
+            <p>
+                I wanted to make this Christmas a little different
+                by creating something special just for you.
+                It might be a small website, but I hope every little
+                detail makes you smile.
+            </p>
+
+            <p>
+                Thank you for being part of my life and for all the
+                memories we are making together.
+                I hope this Christmas brings you happiness,
+                laughter, peace and countless beautiful moments.
+            </p>
+
+            <p>
+                No matter how simple this little surprise may be,
+                I hope you know that I put a lot of thought into it.
+                You deserve all the happiness in the world.
+            </p>
+
+            <p>
+                Here's to more memories, more laughter
+                and many more Christmases.
+            </p>
+
+            <div class="letter-signature">
+                With love ❤️ <br> Dinil
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN SURPRISE PHOTO GALLERY -->
+
+    <section class="gallery-section">
+
+        <h2 class="section-title">Our Little Memories</h2>
+
+        <p class="section-subtitle">
+            Ten more photos, ten little reminders of special moments. ❤️
+        </p>
+
+        <div class="photo-grid" id="photo-grid"></div>
+
+    </section>
+
+
+    <!-- FINAL SURPRISE -->
+
+    <section class="final-section">
+
+        <h2>One Last Thing...</h2>
+
+        <p>
+            Among all the gifts, decorations and Christmas lights,
+            the best part of this Christmas is having someone
+            special to share these moments with.
+        </p>
+
+        <p>
+            I hope you enjoyed every little surprise.
+            Merry Christmas, Buthmi! ❤️
+        </p>
+
+        <div style="font-size: 3rem; margin-top: 25px;">
+            🎄 ❤️ 🎁
+        </div>
+
+    </section>
+
+    <footer>
+        Made with love • Christmas 2026 ❤️
+    </footer>
+
+</div>
+
+
+<!-- PHOTO VIEWER -->
+
+<div class="modal" id="photo-modal" onclick="closePhoto(event)">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closePhoto(event)">
+            &times;
+        </button>
+
+        <img id="large-photo" src="" alt="Memory">
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ==================================
+   CHRISTMAS DATE
+   Sri Lanka time: UTC +05:30
+================================== */
+
+const christmasDate = new Date("2026-12-25T00:00:00+05:30").getTime();
+
+
+/* ==================================
+   TEN PRE-CHRISTMAS GIFTS
+================================== */
+
+const gifts = [
+
+    {
+        image: "gift1.jpeg",
+        message: "A little reminder that you are someone very special to me. ❤️"
+    },
+
+    {
+        image: "gift2.jpeg",
+        message: "I hope this little gift makes your day a little brighter. 🎁"
+    },
+
+    {
+        image: "gift3.jpeg",
+        message: "Here is another little memory for you to smile about. 😊"
+    },
+
+    {
+        image: "gift4.jpeg",
+        message: "Every little moment becomes special when it is shared with you. ❤️"
+    },
+
+    {
+        image: "gift5.jpeg",
+        message: "Some memories deserve to be kept forever. This is one of them. ❤️"
+    },
+
+    {
+        image: "gift6.jpeg",
+        message: "A small gift to remind you how much you mean to me. ❤️"
+    },
+
+    {
+        image: "gift7.jpeg",
+        message: "Christmas is about happiness, memories and the people who matter. 🎄"
+    },
+
+    {
+        image: "gift8.jpeg",
+        message: "I hope we create many more beautiful memories together. ❤️"
+    },
+
+    {
+        image: "gift9.jpeg",
+        message: "Just a little something to make the countdown more exciting! ✨"
+    },
+
+    {
+        image: "gift10.jpeg",
+        message: "The final little gift before the big Christmas surprise. I hope you love it! 🎁❤️"
+    }
+
+];
+
+
+/* ==================================
+   TEN MAIN CHRISTMAS PHOTOS
+================================== */
+
+const surprisePhotos = [
+
+    "surprise1.jpeg",
+    "surprise2.jpeg",
+    "surprise3.jpeg",
+    "surprise4.jpeg",
+    "surprise5.jpeg",
+    "surprise6.jpeg",
+    "surprise7.jpeg",
+    "surprise8.jpeg",
+    "surprise9.jpeg",
+    "surprise10.jpeg"
+
+];
+
+
+/* ==================================
+   CREATE GIFT BOXES
+================================== */
+
+const giftGrid = document.getElementById("gift-grid");
+
+gifts.forEach((gift, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "gift-box";
+
+    button.innerHTML = `
+        <span class="gift-icon">🎁</span>
+        <span>Gift ${index + 1}</span>
+    `;
+
+    button.addEventListener("click", () => {
+        openGift(index);
+    });
+
+    giftGrid.appendChild(button);
+
+});
+
+
+/* ==================================
+   OPEN AND CLOSE GIFTS
+================================== */
+
+function openGift(index) {
+
+    const gift = gifts[index];
+
+    document.getElementById("gift-title").textContent =
+        "Gift " + (index + 1) + " ❤️";
+
+    document.getElementById("gift-image").src = gift.image;
+
+    document.getElementById("gift-message").textContent =
+        gift.message;
+
+    document.getElementById("gift-modal").classList.add("active");
+
+}
+
+function closeGift() {
+
+    document.getElementById("gift-modal").classList.remove("active");
+
+}
+
+
+/* ==================================
+   COUNTDOWN
+================================== */
+
+function updateCountdown() {
+
+    const now = Date.now();
+
+    const difference = christmasDate - now;
+
+    if (difference <= 0) {
+
+        revealChristmas();
+
+        return;
+
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+
+}
+
+
+/* ==================================
+   REVEAL CHRISTMAS SURPRISE
+================================== */
+
+let christmasRevealed = false;
+
+function revealChristmas() {
+
+    if (christmasRevealed) return;
+
+    christmasRevealed = true;
+
+    document.getElementById("countdown-screen")
+        .classList.add("hidden");
+
+    document.getElementById("christmas-surprise")
+        .classList.remove("hidden");
+
+    document.body.style.background = "#071b16";
+
+    createPhotoGallery();
+
+}
+
+
+/* ==================================
+   CREATE MAIN PHOTO GALLERY
+================================== */
+
+function createPhotoGallery() {
+
+    const photoGrid = document.getElementById("photo-grid");
+
+    if (photoGrid.children.length > 0) return;
+
+    surprisePhotos.forEach((photo, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "photo-card";
+
+        const image = document.createElement("img");
+
+        image.src = photo;
+
+        image.alt = "Christmas memory " + (index + 1);
+
+        image.loading = "lazy";
+
+        image.addEventListener("click", () => {
+            openPhoto(photo);
+        });
+
+        const caption = document.createElement("p");
+
+        caption.textContent = "Memory " + (index + 1) + " ❤️";
+
+        card.appendChild(image);
+
+        card.appendChild(caption);
+
+        photoGrid.appendChild(card);
+
+    });
+
+}
+
+
+/* ==================================
+   PHOTO VIEWER
+================================== */
+
+function openPhoto(photo) {
+
+    document.getElementById("large-photo").src = photo;
+
+    document.getElementById("photo-modal")
+        .classList.add("active");
+
+}
+
+function closePhoto(event) {
+
+    if (
+        event.target.id === "photo-modal" ||
+        event.target.classList.contains("close-modal")
+    ) {
+
+        document.getElementById("photo-modal")
+            .classList.remove("active");
+
+    }
+
+}
+
+
+/* ==================================
+   INTERACTIVE CHRISTMAS TREE
+================================== */
+
+let treeIsLit = false;
+
+function lightTree() {
+
+    const ornaments = document.querySelectorAll(".ornament");
+
+    treeIsLit = !treeIsLit;
+
+    ornaments.forEach((ornament, index) => {
+
+        if (treeIsLit) {
+
+            ornament.style.background =
+                index % 2 === 0 ? "#ffdf75" : "#ff647c";
+
+            ornament.style.boxShadow =
+                "0 0 20px " +
+                (index % 2 === 0 ? "#ffdf75" : "#ff647c");
+
+        } else {
+
+            ornament.style.background = "#e8c878";
+
+            ornament.style.boxShadow = "0 0 12px #e8c878";
+
+        }
+
+    });
+
+    document.getElementById("tree-instruction").textContent =
+        treeIsLit
+        ? "The Christmas tree is glowing! ✨🎄"
+        : "Tap the Christmas tree to reveal its magic.";
+
+}
+
+
+/* ==================================
+   SNOWFALL
+================================== */
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+
+    snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (Math.random() * 12 + 8) + "px";
+
+    snow.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+    snow.style.opacity = Math.random() * 0.7 + 0.2;
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 11000);
+
+}
+
+setInterval(createSnow, 250);
+
+
+/* ==================================
+   START WEBSITE
+================================== */
+
+function startWebsite() {
+
+    if (Date.now() >= christmasDate) {
+
+        revealChristmas();
+
+    } else {
+
+        updateCountdown();
+
+        setInterval(updateCountdown, 1000);
+
+    }
+
+}
+
+startWebsite();
+
+
+/* ==================================
+   CLOSE MODALS WITH ESCAPE
+================================== */
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+        closeGift();
+
+        document.getElementById("photo-modal")
+            .classList.remove("active");
+
+    }
+
+});
+
+</script>
+<script type="text/javascript">
+    (function (l) {
+      if (l.search[1] === "/") {
+        var decoded = l.search
+          .slice(1)
+          .split("&")
+          .map(function (s) {
+            return s.replace(/~and~/g, "&");
+          })
+          .join("?");
+        window.history.replaceState(
+          null,
+          null,
+          l.pathname.slice(0, -1) + decoded + l.hash
+        );
+      }
+    })(window.location);
+  </script>
+</body>
+</html>
